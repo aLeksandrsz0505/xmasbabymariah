@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas! — My baby Mariah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pacifico / Satisfy for the brush script title, Cormorant Garamond & Caveat for the letter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        /* Graph paper background matching the illustration */
+        body {
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(to right, #e2e2e2 1px, transparent 1px),
+                linear-gradient(to bottom, #e2e2e2 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center top;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            color: #4a3539;
+        }
+
+        /* Romantic brush script for the Merry Christmas heading */
+        .font-christmas {
+            font-family: 'Pacifico', cursive;
+            color: #c82838;
+        }
+
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+
+        .font-letter {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Subtle paper texture for the letter card */
+        .letter-paper {
+            background-color: #fffdfa;
+            background-image: radial-gradient(#e8dcd5 0.6px, transparent 0.6px);
+            background-size: 18px 18px;
+            box-shadow:
+                0 20px 50px -12px rgba(200, 40, 56, 0.18),
+                0 4px 16px rgba(0, 0, 0, 0.06),
+                inset 0 0 0 1px rgba(244, 143, 177, 0.35);
+        }
+
+        /* Delicate SVG twinkle & pulse animations */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { transform: scale(1) rotate(-6deg); filter: drop-shadow(0 2px 6px rgba(200, 40, 56, 0.25)); }
+            50% { transform: scale(1.09) rotate(-3deg); filter: drop-shadow(0 4px 14px rgba(200, 40, 56, 0.48)); }
+        }
+
+        .svg-heart {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .svg-heart:hover {
+            transform: scale(1.18) !important;
+        }
+
+        .pulse-a { animation: softPulse 3.6s ease-in-out infinite; }
+        .pulse-b { animation: softPulse 4.4s ease-in-out infinite 0.8s; }
+        .pulse-c { animation: softPulse 5.1s ease-in-out infinite 1.6s; }
+
+        .top-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: starTwinkle 3.2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        /* Floating falling mini-hearts background layer */
+        .falling-item {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            z-index: 5;
+            animation-name: fallDown;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            will-change: transform, opacity;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-20px) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.75; }
+            50% {
+                transform: translateY(50vh) translateX(18px) rotate(160deg);
+            }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(108vh) translateX(-14px) rotate(320deg);
+                opacity: 0;
+            }
+        }
+
+        /* Burst hearts on tree/star click */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 40;
+            will-change: transform, opacity;
+            animation: burstOut 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Modal fade & scale */
+        .modal-backdrop {
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+        .modal-card {
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+        .modal-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .modal-hidden .modal-card {
+            transform: translateY(24px) scale(0.95);
+            opacity: 0;
+        }
+
+        /* Wax seal button hover */
+        .envelope-btn {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+        }
+        .envelope-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 14px 28px -8px rgba(200, 40, 56, 0.28);
+        }
+        .envelope-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative py-10 px-4 select-none">
+
+    <!-- Container for soft falling mini-hearts & snowflakes -->
+    <div id="falling-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Cute toggle button in the top-right corner to pause/play falling hearts -->
+    <button
+        id="toggle-hearts-btn"
+        type="button"
+        aria-label="Pause or play falling hearts"
+        class="fixed top-4 right-4 z-30 flex items-center gap-2 bg-white/90 backdrop-blur-sm border border-[#f8bbd0] text-[#c82838] px-3.5 py-2 rounded-full shadow-sm hover:shadow-md hover:bg-[#fff5f7] transition-all text-xs font-medium cursor-pointer"
+    >
+        <span id="toggle-hearts-icon" class="text-sm leading-none">💗</span>
+        <span id="toggle-hearts-text">Pause Hearts</span>
+    </button>
+
+    <!-- Main Centered Content -->
+    <main class="relative z-10 flex flex-col items-center justify-center w-full max-w-md mx-auto">
+
+        <!-- Interactive Custom SVG Heart Christmas Tree -->
+        <div
+            id="tree-wrapper"
+            class="w-full max-w-[330px] sm:max-w-[370px] cursor-pointer relative"
+            title="Click the tree or star for a burst of love!"
+        >
+            <svg viewBox="0 0 360 410" class="w-full h-auto overflow-visible" role="img" aria-label="Pink and red heart Christmas tree with Cupid arrows">
+                <defs>
+                    <!-- Reusable Heart Shape centered around (0,0) -->
+                    <path id="heart-shape" d="M 0,10 C -2,8 -15,-1 -15,-9 C -15,-15 -10,-19 -4.5,-19 C -1.5,-19 0,-17 0,-14.5 C 0,-17 1.5,-19 4.5,-19 C 10,-19 15,-15 15,-9 C 15,-1 2,8 0,10 Z"/>
+                    <!-- Reusable Soft Rounded 5-Pointed Star Shape -->
+                    <path id="star-shape" d="M 0,-18 L 5.2,-7.2 L 17.1,-5.5 L 8.5,2.9 L 10.6,14.7 L 0,9.1 L -10.6,14.7 L -8.5,2.9 L -17.1,-5.5 L -5.2,-7.2 Z" stroke-linejoin="round" stroke-width="2.5"/>
+                </defs>
+
+                <!-- TOP CRIMSON STAR (slightly tilted, soft rounded look) -->
+                <g class="top-star" id="red-star" transform="translate(180, 30)">
+                    <use href="#star-shape" fill="#c82838" stroke="#c82838" transform="scale(1.18)"/>
+                </g>
+
+                <!-- ROW 1 (Top of triangle) -->
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-a" transform="translate(173, 74) rotate(-8) scale(0.75)"/>
+                <circle cx="195" cy="70" r="4.5" fill="#f8bbd0" class="pulse-c"/>
+
+                <!-- ROW 2 -->
+                <use href="#heart-shape" fill="#f48fb1" class="svg-heart pulse-b" transform="translate(158, 108) rotate(-14) scale(0.82)"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-c" transform="translate(198, 99) rotate(12) scale(0.85)"/>
+                <use href="#star-shape" fill="#f8bbd0" stroke="#f8bbd0" class="pulse-a" transform="translate(182, 118) rotate(15) scale(0.35)"/>
+
+                <!-- ROW 3 -->
+                <use href="#heart-shape" fill="#f48fb1" class="svg-heart pulse-c" transform="translate(148, 145) rotate(-10) scale(1.08)"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-a" transform="translate(212, 138) rotate(8) scale(1.02)"/>
+                <circle cx="177" cy="146" r="5" fill="#f8bbd0"/>
+                <circle cx="232" cy="158" r="8" fill="#f48fb1" class="pulse-b"/>
+
+                <!-- ROW 4 -->
+                <use href="#star-shape" fill="#f48fb1" stroke="#f48fb1" class="pulse-b" transform="translate(155, 178) rotate(-12) scale(0.55)"/>
+                <circle cx="122" cy="176" r="6" fill="#f06292" class="pulse-a"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-b" transform="translate(205, 184) rotate(16) scale(1.12)"/>
+                <use href="#heart-shape" fill="#f48fb1" class="svg-heart pulse-a" transform="translate(125, 206) rotate(-5) scale(0.95)"/>
+                <use href="#heart-shape" fill="#f48fb1" class="svg-heart pulse-c" transform="translate(244, 205) rotate(10) scale(0.68)"/>
+
+                <!-- ROW 5 (Behind Middle Arrow) -->
+                <use href="#heart-shape" fill="#f8bbd0" class="svg-heart pulse-c" transform="translate(160, 224) rotate(-8) scale(0.85)"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-a" transform="translate(188, 226) rotate(4) scale(1.05)"/>
+
+                <!-- MIDDLE CUPID ARROW (Thinner coral-red, pointing LEFT) -->
+                <g id="middle-arrow" class="transition-transform duration-300 hover:-translate-x-1">
+                    <!-- Shaft -->
+                    <line x1="94" y1="226" x2="254" y2="226" stroke="#c8434e" stroke-width="2.4" stroke-linecap="round"/>
+                    <!-- Left Arrowhead -->
+                    <polygon points="82,226 102,218 97,226 102,234" fill="#c8434e"/>
+                    <!-- Right Feathered Fletching -->
+                    <g stroke="#c8434e" stroke-width="2" stroke-linecap="round">
+                        <line x1="234" y1="226" x2="242" y2="217"/>
+                        <line x1="241" y1="226" x2="249" y2="217"/>
+                        <line x1="248" y1="226" x2="256" y2="217"/>
+                        <line x1="234" y1="226" x2="242" y2="235"/>
+                        <line x1="241" y1="226" x2="249" y2="235"/>
+                        <line x1="248" y1="226" x2="256" y2="235"/>
+                    </g>
+                </g>
+
+                <!-- ROW 6 -->
+                <use href="#heart-shape" fill="#f48fb1" class="svg-heart pulse-b" transform="translate(120, 265) rotate(-15) scale(1.1)"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-c" transform="translate(166, 276) rotate(6) scale(0.92)"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-a" transform="translate(226, 266) rotate(-10) scale(1.12)"/>
+                <use href="#star-shape" fill="#f48fb1" stroke="#f48fb1" class="pulse-b" transform="translate(262, 262) rotate(14) scale(0.55)"/>
+                <circle cx="148" cy="248" r="5" fill="#f8bbd0"/>
+                <circle cx="196" cy="256" r="4.5" fill="#f48fb1"/>
+
+                <!-- ROW 7 -->
+                <use href="#heart-shape" fill="#f48fb1" class="svg-heart pulse-a" transform="translate(88, 300) rotate(-18) scale(0.92)"/>
+                <circle cx="106" cy="282" r="5.5" fill="#f8bbd0"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-b" transform="translate(132, 315) rotate(-4) scale(0.92)"/>
+                <use href="#heart-shape" fill="#f48fb1" class="svg-heart pulse-c" transform="translate(192, 304) rotate(18) scale(0.90)"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-a" transform="translate(268, 294) rotate(-6) scale(0.88)"/>
+                <use href="#heart-shape" fill="#f48fb1" class="svg-heart pulse-b" transform="translate(230, 320) rotate(6) scale(0.90)"/>
+
+                <!-- ROW 8 (Base scatter) -->
+                <circle cx="75" cy="322" r="7.5" fill="#f48fb1"/>
+                <use href="#star-shape" fill="#f06292" stroke="#f06292" class="pulse-a" transform="translate(105, 332) rotate(-18) scale(0.58)"/>
+                <circle cx="164" cy="332" r="7.5" fill="#f48fb1"/>
+                <circle cx="204" cy="332" r="5" fill="#f8bbd0"/>
+                <circle cx="282" cy="326" r="9" fill="#f48fb1" class="pulse-c"/>
+
+                <!-- BASE CUPID ARROW (Thicker, prominent, pointing RIGHT) -->
+                <g id="bottom-arrow" class="transition-transform duration-300 hover:translate-x-1">
+                    <!-- Left Pink Feathered Tail -->
+                    <g fill="#f06292" stroke="#c8434e" stroke-width="1.2" stroke-linejoin="round">
+                        <!-- Top Feather Wing -->
+                        <polygon points="48,334 86,334 98,348 60,348"/>
+                        <line x1="59" y1="334" x2="71" y2="348" stroke="#c8434e" stroke-width="1.2"/>
+                        <line x1="70" y1="334" x2="82" y2="348" stroke="#c8434e" stroke-width="1.2"/>
+                        <line x1="80" y1="334" x2="92" y2="348" stroke="#c8434e" stroke-width="1.2"/>
+                        <!-- Bottom Feather Wing -->
+                        <polygon points="48,362 86,362 98,348 60,348"/>
+                        <line x1="59" y1="362" x2="71" y2="348" stroke="#c8434e" stroke-width="1.2"/>
+                        <line x1="70" y1="362" x2="82" y2="348" stroke="#c8434e" stroke-width="1.2"/>
+                        <line x1="80" y1="362" x2="92" y2="348" stroke="#c8434e" stroke-width="1.2"/>
+                    </g>
+                    <!-- Slender Coral-Red Shaft -->
+                    <line x1="72" y1="348" x2="296" y2="348" stroke="#c8434e" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Sharp Crimson Arrowhead on the Right -->
+                    <polygon points="318,348 286,336 293,348 286,360" fill="#c82838"/>
+                </g>
+
+                <!-- Base Trio of Small Hearts resting on the bottom arrow -->
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-b" transform="translate(148, 352) scale(0.72)"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-a" transform="translate(188, 352) scale(0.68)"/>
+                <use href="#heart-shape" fill="#f06292" class="svg-heart pulse-c" transform="translate(226, 352) scale(0.68)"/>
+            </svg>
+        </div>
+
+        <!-- Heading directly beneath the tree -->
+        <h1 class="font-christmas text-center text-4xl sm:text-5xl leading-[1.15] mt-1 mb-7 drop-shadow-sm select-none">
+            Merry<br>Christmas!
+        </h1>
+
+        <!-- Charming Sealed Love-Letter Envelope Button -->
+        <button
+            id="open-letter-btn"
+            type="button"
+            class="envelope-btn group relative flex items-center gap-3 bg-[#fff5f7] border-2 border-[#f48fb1] text-[#c82838] px-7 py-3.5 rounded-full shadow-md cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#f8bbd0]"
+        >
+            <!-- Wax-seal heart badge -->
+            <span class="flex items-center justify-center w-9 h-9 rounded-full bg-[#c82838] text-white shadow-inner group-hover:scale-110 transition-transform">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </span>
+            <span class="font-semibold tracking-wide text-sm sm:text-base pr-1">Read Letter</span>
+        </button>
+
+        <p class="text-[11px] text-[#b08890] mt-4 tracking-wide">
+            pindot pi para sa letter q &gt;//&lt;
+        </p>
+    </main>
+
+    <!-- LETTER MODAL OVERLAY -->
+    <div
+        id="letter-modal"
+        class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#3d1c22]/35 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="letter-title"
+    >
+        <div class="modal-card letter-paper relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-9 border border-[#f8bbd0]">
+
+            <!-- Top Action Bar -->
+            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#f8bbd0]/70">
+                <span class="text-xs font-medium tracking-widest uppercase text-[#c8434e]">
+                    December 25, 2026
+                </span>
+
+                <button
+                    id="close-letter-btn"
+                    type="button"
+                    aria-label="Close letter"
+                    class="w-8 h-8 flex items-center justify-center rounded-full bg-white text-[#c82838] border border-[#f8bbd0] hover:bg-[#c82838] hover:text-white transition-colors cursor-pointer font-semibold text-lg leading-none"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <!-- Decorative Mini Heart Seal -->
+            <div class="flex justify-center mb-3">
+                <span class="inline-flex items-center gap-2 text-[#f06292] text-sm">
+                    <span class="w-8 h-px bg-[#f8bbd0]"></span>
+                    <span>&#10084;</span>
+                    <span class="w-8 h-px bg-[#f8bbd0]"></span>
+                </span>
+            </div>
+
+            <!-- VIEW MODE: The Romantic Christmas Love Letter -->
+            <div id="letter-view" class="select-text">
+                <h2 id="letter-title" class="font-handwriting text-3xl sm:text-4xl text-[#c82838] font-bold mb-4">
+                    My Dearest <span id="display-recipient">Love</span>,
+                </h2>
+
+                <div id="display-body" class="font-letter text-[19px] sm:text-[21px] leading-[1.7] text-[#4a3539] whitespace-pre-line">Hi my baby, thank you so much for everything &lt;3, super grateful ko nakilala kita this year,
+sobrang dami q natutunan sayo and looking forward ako sa mga bago ko pa matutunan from u, sana never ikaw magsawa sakin baby, im really sorry sa mga pain and sadness na nabibigay ko sayo sometimes, mahal na mahal kita baby ko.
+First xmas and coming new year natin together hehe me super excited to spend it with you, and no grrrrr zero regrets me, complete opposite pa nga ih, kapag naalala ko mga pinagdaanan and memories natin napapangiti nalang ako and super saya, hehe mahal na mahal kita baby ko. Merry Xmas baby Mariah q, mwamwamwamwamwamwa^^.</div>
+
+                <div class="mt-7 text-right">
+                    <p class="font-letter italic text-lg text-[#7a545b]">Forever yours,</p>
+                    <p id="display-sender" class="font-handwriting text-3xl text-[#c82838] font-bold mt-0.5">
+                        asten / aiz :P
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            /* =========================================================
+               1. Falling Pink Mini-Hearts & Delicate Snowflakes
+               ========================================================= */
+            const fallingContainer = document.getElementById('falling-container');
+            const toggleBtn = document.getElementById('toggle-hearts-btn');
+            const toggleIcon = document.getElementById('toggle-hearts-icon');
+            const toggleText = document.getElementById('toggle-hearts-text');
+
+            let heartsPlaying = true;
+            const heartColors = ['#f48fb1', '#f06292', '#f8bbd0', '#e57373'];
+            const totalItems = 18;
+
+            function createFallingItems() {
+                fallingContainer.innerHTML = '';
+                for (let i = 0; i < totalItems; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'falling-item';
+
+                    const isHeart = Math.random() > 0.28;
+                    const size = Math.floor(Math.random() * 12) + 10;
+                    const left = Math.random() * 100;
+                    const duration = Math.random() * 7 + 8; // 8s to 15s
+                    const delay = Math.random() * -14;
+
+                    el.style.left = `${left}vw`;
+                    el.style.animationDuration = `${duration}s`;
+                    el.style.animationDelay = `${delay}s`;
+
+                    if (isHeart) {
+                        const color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                        el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" opacity="0.85">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>`;
+                    } else {
+                        el.style.color = '#f48fb1';
+                        el.style.fontSize = `${size}px`;
+                        el.style.opacity = '0.75';
+                        el.textContent = '❄';
+                    }
+
+                    fallingContainer.appendChild(el);
+                }
+            }
+
+            createFallingItems();
+
+            toggleBtn.addEventListener('click', () => {
+                heartsPlaying = !heartsPlaying;
+                const items = fallingContainer.querySelectorAll('.falling-item');
+                items.forEach(item => {
+                    item.style.animationPlayState = heartsPlaying ? 'running' : 'paused';
+                });
+                toggleIcon.textContent = heartsPlaying ? '💗' : '⏸️';
+                toggleText.textContent = heartsPlaying ? 'Pause Hearts' : 'Play Hearts';
+            });
+
+            /* =========================================================
+               2. Interactive Heart Burst on Tree / Star Click
+               ========================================================= */
+            const treeWrapper = document.getElementById('tree-wrapper');
+
+            function spawnHeartBurst(x, y) {
+                const count = 12;
+                const burstPalette = ['#c82838', '#f06292', '#f48fb1', '#f8bbd0'];
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'burst-heart';
+
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                    const dist = 48 + Math.random() * 72;
+                    const tx = Math.cos(angle) * dist;
+                    const ty = Math.sin(angle) * dist - 24;
+                    const rot = (Math.random() - 0.5) * 60;
+                    const size = 12 + Math.random() * 10;
+                    const color = burstPalette[Math.floor(Math.random() * burstPalette.length)];
+
+                    heart.style.left = `${x}px`;
+                    heart.style.top = `${y}px`;
+                    heart.style.setProperty('--tx', `${tx}px`);
+                    heart.style.setProperty('--ty', `${ty}px`);
+                    heart.style.setProperty('--rot', `${rot}deg`);
+
+                    heart.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>`;
+
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 1000);
+                }
+            }
+
+            treeWrapper.addEventListener('click', (e) => {
+                spawnHeartBurst(e.clientX, e.clientY);
+            });
+
+            /* =========================================================
+               3. Love Letter Modal
+               ========================================================= */
+            const openLetterBtn = document.getElementById('open-letter-btn');
+            const closeLetterBtn = document.getElementById('close-letter-btn');
+            const letterModal = document.getElementById('letter-modal');
+
+            function openModal() {
+                letterModal.classList.remove('modal-hidden');
+            }
+
+            function closeModal() {
+                letterModal.classList.add('modal-hidden');
+            }
+
+            openLetterBtn.addEventListener('click', (e) => {
+                const rect = openLetterBtn.getBoundingClientRect();
+                spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                openModal();
+            });
+
+            closeLetterBtn.addEventListener('click', closeModal);
+
+            letterModal.addEventListener('click', (e) => {
+                if (e.target === letterModal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !letterModal.classList.contains('modal-hidden')) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
